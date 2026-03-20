@@ -1,0 +1,74 @@
+{
+    "project": {
+        "comment": "Provides targets override for using in cpp (without using target cmake) 3rdparty projects",
+        "name": "cpp-3rdparty",
+        "base": "sixit-cpp-tools",
+        "targets": [
+            {
+                "plugin": "cpp-tight-ship",
+                "platform": "linux",
+                "plugin-config": {
+                    "add-ppdefines": ["HAS_GLOB=1"],
+                    "del-cxxflags": ["-Wold-style-cast"]
+                }
+            },
+            {
+                "plugin": "cpp-tight-ship",
+                "platform": "macos_x86_64",
+                "plugin-config": {
+                    "add-ppdefines": ["HAS_GLOB=1"],
+                    "del-cxxflags": ["-Wold-style-cast"]
+                }
+            },
+            {
+                "plugin": "cpp-tight-ship",
+                "platform": "macos_arm64",
+                "plugin-config": {
+                    "add-ppdefines": ["HAS_GLOB=1"],
+                    "del-cxxflags": ["-Wold-style-cast"]
+                }
+            },
+            {
+                "plugin": "cpp-tight-ship",
+                "platform": "ios",
+                "plugin-config": {
+                    "add-ppdefines": ["HAS_GLOB=1"],
+                    "del-cxxflags": ["-Wold-style-cast"]
+                }
+            },
+            {
+                "plugin": "cpp-tight-ship",
+                "platform": "android_x86_64",
+                "plugin-config": {
+                    "add-ppdefines": ["__ANDROID__", "HAS_GLOB=1"],
+                    "del-cxxflags": ["-Wold-style-cast"]
+                }
+            },
+            {
+                "plugin": "cpp-tight-ship",
+                "platform": "android_arm64",
+                "plugin-config": {
+                    "add-ppdefines": ["__ANDROID__", "HAS_GLOB=1"],
+                    "del-cxxflags": ["-Wold-style-cast"]
+                }
+            },
+            {
+                "plugin": "cpp-tight-ship",
+                "platform": "emscripten",
+                "plugin-config": {
+                    "add-ppdefines": ["HAS_GLOB=1", "HAS_CHDIR=0"],
+                    "del-cxxflags": ["-Wold-style-cast"]
+                }
+            },
+            {
+                "comment": "Reset base test plugin setup",
+                "plugin": "sixit-cpp-test",
+                "plugin-config": {
+                    "test-dependencies": [],
+                    "test-cases": []
+                }
+            }
+        ]
+    }
+}
+

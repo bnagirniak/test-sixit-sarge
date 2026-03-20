@@ -1,0 +1,61 @@
+{
+    "project": {
+        "name": "sixit-game",
+        "targets": [
+            {
+                "plugin": "official-build"
+            },
+            {
+                "plugin": "sixit-game",
+                "platform": "windows",
+                "plugin-config": {
+                    "rpgeditor-path": "html/NEW_CI_BUILDS/rpgeditor_windows_x86_64_release.zip",
+                    "host": "10.10.20.42",
+                    "port": "223",
+                    "user": "dev"
+                }
+            },
+            {
+                "plugin": "sixit-game",
+                "platform": "linux",
+                "plugin-config": {
+                    "rpgeditor-path": "html/NEW_CI_BUILDS/rpgeditor_linux_x86_64_release.zip",
+                    "host": "10.10.20.42",
+                    "port": "223",
+                    "user": "dev"
+                }
+            },
+            {
+                "plugin": "sixit-game",
+                "platform": "macos_arm64",
+                "plugin-config": {
+                    "rpgeditor-path": "html/NEW_CI_BUILDS/rpgeditor_macos_arm64_release.zip",
+                    "host": "10.10.20.42",
+                    "port": "223",
+                    "user": "dev"
+                }
+            },
+            {
+                "plugin": "sixit-game",
+                "platform": "emscripten",
+                "plugin-config": {
+                    "rpgeditor-path": "html/NEW_CI_BUILDS/rpgeditor_emscripten_x86_64_release.zip",
+                    "host": "10.10.20.42",
+                    "port": "223",
+                    "user": "dev"
+                }
+            },
+            {
+                "plugin": "sixit-scp-deploy",
+                "plugin-config": {
+                    "only-upload": true,
+                    "host": "10.10.20.42",
+                    "port": "223",
+                    "user": "dev",
+                    "remote-path": "html/GAME_ASSETS"
+                }
+            }
+        ]
+    }
+}
+

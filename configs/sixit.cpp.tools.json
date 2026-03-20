@@ -1,0 +1,96 @@
+{
+    "project": {
+        "comment": "This profile provides extention for our main sixit.cpp profile, to be used for various tools, ui app and projects outside of sixit",
+        "name": "sixit-cpp-tools",
+        "base": "sixit-cpp",
+        "targets": [
+            {
+                "plugin": "cpp-tight-ship",
+                "platform": "windows",
+                "plugin-config": {
+                    "add-ppdefines": [ "NODECPP_MEMORY_SAFETY=-1", "NODECPP_NO_COROUTINES", "NODECPP_IIBMALLOC_DISABLE_NEW_DELETE_INTERCEPTION" ],
+                    "add-ldflags": ["ws2_32.lib"]
+                }
+            },
+            {
+                "plugin": "cpp-tight-ship",
+                "platform": "windows-clang",
+                "plugin-config": {
+                    "add-ppdefines": [ "NODECPP_MEMORY_SAFETY=-1", "NODECPP_NO_COROUTINES", "NODECPP_IIBMALLOC_DISABLE_NEW_DELETE_INTERCEPTION" ],
+                    "add-ldflags": ["ws2_32.lib"]
+                }
+            },
+            {
+                "plugin": "cpp-tight-ship",
+                "platform": "linux",
+                "plugin-config": {
+                    "add-ppdefines": ["NODECPP_MEMORY_SAFETY=-1", "NODECPP_NO_COROUTINES", "NODECPP_IIBMALLOC_DISABLE_NEW_DELETE_INTERCEPTION" ],
+                    "add-cxxflags": ["-fnon-call-exceptions", "-fno-strict-aliasing"]
+                }
+            },
+            {
+                "plugin": "cpp-tight-ship",
+                "platform": "macos_x86_64",
+                "plugin-config": {
+                    "add-cxxflags": ["-fnon-call-exceptions", "-fno-strict-aliasing"],
+                    "add-ppdefines": [ "NODECPP_MEMORY_SAFETY=-1", "NODECPP_NO_COROUTINES", "NODECPP_NO_STACK_INFO_IN_EXCEPTIONS", "NODECPP_IIBMALLOC_DISABLE_NEW_DELETE_INTERCEPTION" ]
+                }
+            },
+            {
+                "plugin": "cpp-tight-ship",
+                "platform": "macos_arm64",
+                "plugin-config": {
+                    "add-cxxflags": ["-fnon-call-exceptions", "-fno-strict-aliasing"],
+                    "add-ppdefines": [ "NODECPP_MEMORY_SAFETY=-1", "NODECPP_NO_COROUTINES", "NODECPP_NO_STACK_INFO_IN_EXCEPTIONS", "NODECPP_IIBMALLOC_DISABLE_NEW_DELETE_INTERCEPTION" ]
+                }
+            },
+            {
+                "plugin": "cpp-tight-ship",
+                "platform": "ios",
+                "plugin-config": {
+                    "add-cxxflags": ["-fnon-call-exceptions", "-fno-strict-aliasing"],
+                    "add-ppdefines": [ "NODECPP_MEMORY_SAFETY=-1", "NODECPP_NO_COROUTINES", "NODECPP_NO_STACK_INFO_IN_EXCEPTIONS", "NODECPP_IIBMALLOC_DISABLE_NEW_DELETE_INTERCEPTION" ]
+                }
+            },
+            {
+                "plugin": "cpp-tight-ship",
+                "platform": "android_x86_64",
+                "plugin-config": {
+                    "add-cxxflags": ["-fnon-call-exceptions", "-fno-strict-aliasing", "-stdlib=libc++"],
+                    "add-ppdefines": [ "NODECPP_MEMORY_SAFETY=-1", "NODECPP_NO_COROUTINES", "NODECPP_NO_STACK_INFO_IN_EXCEPTIONS", "NODECPP_IIBMALLOC_DISABLE_NEW_DELETE_INTERCEPTION" ]
+                }
+            },
+            {
+                "plugin": "cpp-tight-ship",
+                "platform": "android_arm64",
+                "plugin-config": {
+                    "add-cxxflags": ["-fnon-call-exceptions", "-fno-strict-aliasing", "-stdlib=libc++"],
+                    "add-ppdefines": [ "NODECPP_MEMORY_SAFETY=-1", "NODECPP_NO_COROUTINES", "NODECPP_NO_STACK_INFO_IN_EXCEPTIONS", "NODECPP_IIBMALLOC_DISABLE_NEW_DELETE_INTERCEPTION" ]
+                }
+            },
+            {
+                "plugin": "cpp-tight-ship",
+                "platform": "emscripten",
+                "plugin-config": {
+                    "add-cxxflags": ["-fnon-call-exceptions", "-fno-strict-aliasing"],
+                    "add-ppdefines": [ "NODECPP_MEMORY_SAFETY=-1", "NODECPP_NO_COROUTINES", "NODECPP_NO_STACK_INFO_IN_EXCEPTIONS", "NODECPP_IIBMALLOC_DISABLE_NEW_DELETE_INTERCEPTION" ]
+                }
+            },
+            {
+                "plugin": "sixit-scp-upload",
+                "plugin-config": {
+                    "host": "10.10.20.42",
+                    "port": "223",
+                    "user": "dev",
+                    "remote-path": "html/NEW_CI_BUILDS"
+                }
+            },
+            {
+                "plugin": "gradle-build",
+                "plugin-config": {
+                    "gradle-project-path": "data/template/gradle_project"
+                }
+            }
+        ]
+    }
+}

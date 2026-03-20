@@ -1,0 +1,345 @@
+{
+    // we are using json5 features in our configs, please ensure that you have installed json5 module - pip install json5
+    "project": {
+        "name": "sixit-cpp",
+        "language": "C++",
+        "targets": [
+            {
+                "plugin": "official-build"
+            },
+            {
+                "plugin": "include-checker",
+                "plugin-config": {
+                    "exclude-sys-headers": {
+                        "extra-qt": ["QStringList"],
+                        "std_cpp": [
+                            "algorithm", "any", "array", "atomic", "bit", "bitset",
+                            "cassert", "cfloat", "chrono", "cmath", "complex", "ratio", "condition_variable",
+                            "cinttypes", "concepts", "climits", "cfenv", "ctime",
+                            "cstddef", "cstdio", "cstdint", "cstdlib", "cstring", "csignal", "deque",
+                            "exception", "filesystem", "format", "fstream", "future",
+                            "functional", "iomanip", "iostream", "iterator", "list", "limits",
+                            "map", "memory", "mutex", "new", "numeric", "numbers", "optional",
+                            "ostream", "queue", "print", "random", "regex", "set", "span",
+                            "sstream", "stack", "stdexcept", "stdint", "string", "string_view",
+                            "system_error", "thread", "tuple", "type_traits", "typeindex", "typeinfo",
+                            "unordered_map", "unordered_set", "utility", "variant",
+                            "vector", "version", "stacktrace"
+                        ],
+                        "std_c": [
+                            "assert.h", "malloc.h", "stddef.h", "stdio.h", "stdint.h", "stdlib.h", "time.h"
+                        ],
+                        "emscripten": ["emscripten/bind.h", "emscripten/emscripten.h", "emscripten/fetch.h", "emscripten/val.h", "emscripten/console.h"],
+                        "apple": [
+                            "byteswap.h", "libkern/OSByteOrder.h", "mach/mach_init.h", "mach/mach_port.h",
+                            "mach/mach_time.h", "mach/thread_act.h", "mach-o/dyld.h",
+                            "TargetConditionals.h", "crt_externs.h", "Availability.h",
+                            "ApplicationServices/ApplicationServices.h", "AvailabilityMacros.h"
+                        ],
+                        "android":["android/log.h", "android/asset_manager.h", "jni.h"],
+                        "linux": ["linux/limits.h","mntent.h"],
+                        "posix": [
+                            "dlfcn.h", "fcntl.h", "pwd.h", "syslog.h", "sys/attr.h", "sys/clonefile.h",
+                            "sys/sysctl.h", "sys/mount.h", "sys/mman.h", "sys/stat.h", "sys/resource.h",
+                            "sys/time.h", "sys/types.h", "sys/wait.h", "crtdbg.h",
+                            "sys/select.h", "sys/statvfs.h", "sys/vfs.h", "unistd.h", "arpa/inet.h", "netdb.h",
+                            "sys/socket.h"
+                        ],
+                        "gl": ["GL/glx.h"],
+                        "windows": ["ShlObj_core.h", "windows.h", "Windows.h", "WinSock2.h", "WS2tcpip.h"],
+                        "simd": [
+                            "intrin.h", "xmmintrin.h", "emmintrin.h", "immintrin.h",
+                            "pmmintrin.h", "tmmintrin.h", "arm_neon.h", "cpuid.h"
+                        ],
+                        "X11": ["X11/Xlib.h", "X11/Xutil.h"],
+                        "Quartz": ["QuartzCore/QuartzCore.h", "AppKit/AppKit.h"],
+                        "compiler_internal": ["cxxabi.h"]
+                    }
+                }
+            },
+            {
+                "plugin": "dependency-checker",
+                "plugin-config": {
+                    "restricted-paths": ["/attic/"]
+                 }
+            },
+            {
+                "plugin": "guideline-checker",
+                "plugin-config": {
+                    "domains": [
+                        {
+                            "name": "testing",
+                            "include-folders": ["*/test/", "*/testing/", "*/tests/"],
+                            "exclude-folders": ["{SARGE_PROJECT_PATH}/build", "*/generated/",
+                                                "{SARGE_REPO_PATH}/attic", "{SARGE_REPO_PATH}/frozen", "*/3rdparty/"]
+                        },
+                        {
+                            "name": "infrastructure",
+                            "include-folders": ["{SARGE_REPO_PATH}/sixit", "{SARGE_PROJECT_PATH}/infrastructure"],
+                            "exclude-folders": ["{SARGE_PROJECT_PATH}/build", "*/generated/",
+                                                "{SARGE_REPO_PATH}/attic", "{SARGE_REPO_PATH}/frozen", "*/3rdparty/",
+                                                "*/test/", "*/testing/", "*/tests/"]
+                        },
+                        {
+                            "name": "application",
+                            "exclude-folders": ["{SARGE_REPO_PATH}/sixit", "{SARGE_PROJECT_PATH}/infrastructure",
+                                                "{SARGE_PROJECT_PATH}/build", "*/generated/",
+                                                "{SARGE_REPO_PATH}/attic", "{SARGE_REPO_PATH}/frozen", "*/3rdparty/",
+                                                "*/test/", "*/testing/", "*/tests/"]
+                        }
+                    ],
+                    "testing": {
+                        "comment": "Restrictions allowed only for testing domain",
+                        "exceptions-from-rules": [
+                            "RestrictApproximateEqUsage"
+                        ]
+                    }
+                }
+            },
+            {
+                "plugin": "cpp-tight-ship",
+                "platform": "windows",
+                "plugin-config": {
+                    "cxxflags": "/Zc:__cplusplus /EHsc /std:c++latest",
+                    "ccflags": "/DWIN32 /D_WINDOWS /bigobj /MP /experimental:deterministic /Z7 /cgthreads1 /arch:SSE2",
+                    "warning-flags": "/W4 /WX-",
+                    "ppdefines": "_SILENCE_ALL_MS_EXT_DEPRECATION_WARNINGS SIXIT_CPU_DISPATCH_ENABLED SIXIT_CPU_DISPATCH_DEFAULT",
+                    "variants":{
+                        "debug": {
+                            "ccflags": "/Ob0 /Od /RTC1 /D_DEBUG /MTd"
+                        },
+                        "release": {
+                            "ccflags": "/Ob1 /O2 /DNDEBUG /MT"
+                        },
+                        "avx2":{
+                            "ppdefines": "SIXIT_CPU_DISPATCH_AVX2 ~SIXIT_CPU_DISPATCH_DEFAULT",
+                            "ccflags": "/arch:AVX2"
+                        },
+                        "ph16":{
+                            "ppdefines": "SIXIT_CPU_DISPATCH_PH16"
+                        },
+                        "avx512":{
+                            "ppdefines": "SIXIT_CPU_DISPATCH_AVX512 ~SIXIT_CPU_DISPATCH_DEFAULT",
+                            "ccflags": "/arch:AVX512"
+                        },
+                        "ph8":{
+                            "ppdefines": "SIXIT_CPU_DISPATCH_PH8"
+                        },
+                        "with_asan": {
+                            "ccflags": "/fsanitize=address",
+                            "cxxflags": "/fsanitize=address",
+                            "shared-ldflags": "/INCREMENTAL:NO",
+                            "exe-ldflags": "/INCREMENTAL:NO",
+                            "asan-files": [
+                                "clang_rt.asan_dynamic-x86_64.dll",
+                                "clang_rt.asan_dynamic-x86_64.pdb",
+                                "clang_rt.asan_dbg_dynamic-x86_64.dll",
+                                "clang_rt.asan_dbg_dynamic-x86_64.pdb",
+                                "asan_ignorelist.txt"
+                            ]
+                        }
+                    }
+                }
+            },
+            {
+                "plugin": "cpp-tight-ship",
+                "base-target": "windows",
+                "platform": "windows-clang",
+                "plugin-config": {
+                    "del-ccflags": ["/MP", "/experimental:deterministic", "/arch:SSE2"]
+                }
+            },
+            {
+                "plugin": "cpp-tight-ship",
+                "platform": "linux_x86_64",
+                "plugin-config": {
+                    "compiler-specific-warning-flags": {
+                        "clang": "-Wno-assume"
+                    },
+                    "cxxflags": "-fexceptions -std=c++20",
+                    "warning-flags": "-Wall -Wold-style-cast",
+                    "ccflags": "-fPIC -march=x86-64-v2",
+                    "ppdefines": "SIXIT_CPU_DISPATCH_ENABLED SIXIT_CPU_DISPATCH_DEFAULT",
+                    "variants": {
+                        "debug": {
+                            "ccflags": "-g -D_DEBUG -D_GLIBCXX_DEBUG"
+                        },
+                        "release": {
+                            "ccflags": "-O3 -DNDEBUG -fwrapv"
+                        },
+                        "avx2":{
+                            "ppdefines": "SIXIT_CPU_DISPATCH_AVX2 ~SIXIT_CPU_DISPATCH_DEFAULT",
+                            "ccflags": "-mavx2 -march=x86-64-v3"
+                        },
+                        "ph16":{
+                            "ppdefines": "SIXIT_CPU_DISPATCH_PH16"
+                        },
+                        "avx512":{
+                            "ppdefines": "SIXIT_CPU_DISPATCH_AVX512 ~SIXIT_CPU_DISPATCH_DEFAULT",
+                            "ccflags": "-mavx512f -march=x86-64-v4"
+                        },
+                        "ph8":{
+                            "ppdefines": "SIXIT_CPU_DISPATCH_PH8"
+                        },
+                        "with_asan": {
+                            "ccflags": " -fsanitize=signed-integer-overflow -fsanitize=address",
+                            "linker-specific-flags": {
+                                "gcc": "-static-libasan -static-libubsan"
+                            }
+                        }
+                    }
+                }
+            },
+            {
+                "plugin": "cpp-tight-ship",
+                "base-target": "linux_x86_64",
+                "platform": "linux_arm64",
+                "plugin-config": {
+                    "del-ccflags": ["-march=x86-64-v2"],
+                    "variants": {
+                        "avx2":{
+                            "del-ccflags": ["-march=x86-64-v3"]
+                        },
+                        "avx512":{
+                            "del-ccflags": ["-march=x86-64-v4"]
+                        }
+                    }
+                }
+            },
+            {
+                "plugin": "cpp-tight-ship",
+                "platform": "macos_x86_64",
+                "plugin-config": {
+                    "compiler-specific-warning-flags": {
+                        "clang": "-Wno-assume"
+                    },
+                    "cxxflags": "-fexceptions -fobjc-arc -std=c++20",
+                    "warning-flags": "-Wall -Wold-style-cast",
+                    "ccflags": "-fPIC",
+                    "variants": {
+                        "debug": {
+                            "ccflags": "-g -D_DEBUG -fsanitize=signed-integer-overflow",
+                            "ldflags": "-fsanitize=signed-integer-overflow"
+                        },
+                        "release": {
+                            "ccflags": "-O3 -DNDEBUG -fwrapv"
+                        }
+                    }
+                }
+            },
+            {
+                "plugin": "cpp-tight-ship",
+                "base-target": "macos_x86_64",
+                "platform": "macos_arm64",
+                "plugin-config": {
+                }
+            },
+            {
+                "plugin": "cpp-tight-ship",
+                "platform": "ios",
+                "plugin-config": {
+                    "cxxflags": "-fexceptions -fobjc-arc -std=c++20",
+                    "warning-flags": "-Wall -Wold-style-cast",
+                    "ccflags": "-fPIC",
+                    "ppdefines": "__APPLE_IOS__",
+                    "variants": {
+                        "debug": {
+                            "ccflags": "-g -D_DEBUG"
+                        },
+                        "release": {
+                            "ccflags": "-O3 -DNDEBUG -fwrapv",
+                            "warning-flags": "-Wno-assume"
+                        }
+                    }
+                }
+            },
+            {
+                "plugin": "cpp-tight-ship",
+                "platform": "android_x86_64",
+                "plugin-config": {
+                    "compiler-specific-warning-flags": {
+                        "clang": "-Wno-assume"
+                    },
+                    "cxxflags": "-fexceptions -std=c++20",
+                    "warning-flags": "-Wall -Wold-style-cast",
+                    "ccflags": "-fPIC",
+                    "shared-ldflags": "-static-libstdc++ -u ANativeActivity_onCreate",
+                    "variants": {
+                        "debug": {
+                            "ccflags": "-g -D_DEBUG -fsanitize=signed-integer-overflow"
+                        },
+                        "release": {
+                            "ccflags": "-O3 -DNDEBUG -fwrapv"
+                        }
+                    }
+                }
+            },
+            {
+                "plugin": "cpp-tight-ship",
+                "base-target": "android_x86_64",
+                "platform": "android_arm64",
+                "plugin-config": {
+                }
+            },
+            {
+                "plugin": "cpp-tight-ship",
+                "platform": "emscripten",
+                "plugin-config": {
+                    "compiler-specific-warning-flags": {
+                        "clang": "-Wno-assume"
+                    },
+                    "cxxflags": "-std=c++20 -fexceptions -pthread",
+                    "warning-flags": "-Wall -Wold-style-cast",
+                    "ppdefines": "EMSCRIPTEN __EMSCRIPTEN__",
+                    "ccflags": "-fPIC -pthread -fwasm-exceptions -msimd128",
+                    "ldflags": "-sALLOW_MEMORY_GROWTH",
+                    "variants": {
+                        "debug": {
+                            "ccflags": "-g -D_DEBUG",
+                            "ldflags": "-sASSERTIONS"
+                        },
+                        "release": {
+                            "ccflags": "-O3 -DNDEBUG"
+                        }
+                    }
+                }
+            },
+            {
+                "plugin": "pretty-print"
+            },
+            {
+                "plugin": "sixit-cpp-test",
+                "plugin-config": {
+                    "test-dependencies": [
+                        {
+                            "name": "sixit/game_platform_abstraction/portwin",
+                            "only-for-platforms": ["android"]
+                        },
+                        "sixit/game_platform_abstraction"
+                    ],
+                    "extra-source-files":[
+                        {
+                            "type": "cpp",
+                            "platforms": ["android"],
+                            "files": [
+                                "sixit/core/testing/android_unit_test_wrapper.cpp"
+                            ]
+                        }
+                    ],
+                    "test-cases": [
+                        {
+                            "files": "*test.cpp"
+                        }
+                    ]
+                }
+            },
+            {
+                "plugin": "clang-tidy",
+                "plugin-config": {
+                    "checks": "bugprone-exception-escape,-clang-analyzer-*",
+                    "exclude": []
+                }
+            }
+        ]
+    }
+}

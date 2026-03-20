@@ -1,0 +1,80 @@
+{
+    "project": {
+        "name": "cpp-import-3rdparty",
+        "base": "sixit-cpp",
+        "targets": [
+            {
+                "plugin": "cpp-tight-ship",
+                "platform": "windows",
+                "plugin-config": {
+                    "target-type": "IMPORT_LIB"
+                }
+            },
+            {
+                "plugin": "cpp-tight-ship",
+                "platform": "windows-clang",
+                "plugin-config": {
+                    "target-type": "IMPORT_LIB"
+                }
+            },
+            {
+                "plugin": "cpp-tight-ship",
+                "platform": "linux",
+                "plugin-config": {
+                    "target-type": "IMPORT_LIB"
+                }
+            },
+            {
+                "plugin": "cpp-tight-ship",
+                "platform": "macos_x86_64",
+                "plugin-config": {
+                    "target-type": "IMPORT_LIB"
+                }
+            },
+            {
+                "plugin": "cpp-tight-ship",
+                "platform": "macos_arm64",
+                "plugin-config": {
+                    "target-type": "IMPORT_LIB"
+                }
+            },
+            {
+                "plugin": "cpp-tight-ship",
+                "platform": "ios",
+                "plugin-config": {
+                    "target-type": "IMPORT_LIB"
+                }
+            },
+            {
+                "plugin": "cpp-tight-ship",
+                "platform": "android_x86_64",
+                "plugin-config": {
+                    "target-type": "IMPORT_LIB"
+                }
+            },
+            {
+                "plugin": "cpp-tight-ship",
+                "platform": "android_arm64",
+                "plugin-config": {
+                    "target-type": "IMPORT_LIB"
+                }
+            },
+            {
+                "plugin": "cpp-tight-ship",
+                "platform": "emscripten",
+                "plugin-config": {
+                    "target-type": "IMPORT_LIB"
+                }
+            },
+            {
+                "comment": "Reset base test plugin setup",
+                "plugin": "sixit-cpp-test",
+                "plugin-config": {
+                    "test-dependencies": [],
+                    "test-cases": []
+                }
+            }
+        ]
+    }
+}
+
